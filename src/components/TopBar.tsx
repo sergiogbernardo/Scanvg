@@ -1,5 +1,4 @@
 const HUB_URL = 'https://sergiogbernardo.github.io/';
-const BYTEVG_URL = 'https://sergiogbernardo.github.io/Bytevg/';
 
 export default function TopBar() {
   return (
@@ -12,18 +11,24 @@ export default function TopBar() {
           </span>
         </div>
 
-        <nav className="flex items-center gap-4 font-mono text-xs">
-          <span className="flex items-center gap-1.5 text-slate-400">
+        <div className="flex items-center gap-4">
+          <span className="flex items-center gap-1.5 font-mono text-xs text-slate-400">
             <span className="h-1.5 w-1.5 animate-pulse-live rounded-full bg-emerald-400" />
             client-side
           </span>
-          <a href={BYTEVG_URL} className="text-slate-400 transition hover:text-emerald-300">
-            Bytevg
+          <a
+            href={HUB_URL}
+            aria-label="Hub de Projetos"
+            title="Hub de Projetos"
+            className="flex shrink-0 items-center transition hover:scale-105"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}hub-icon.png`}
+              alt="Hub de Projetos"
+              className="h-8 w-8"
+            />
           </a>
-          <a href={HUB_URL} className="text-slate-400 transition hover:text-emerald-300">
-            hub ↗
-          </a>
-        </nav>
+        </div>
       </div>
     </header>
   );
