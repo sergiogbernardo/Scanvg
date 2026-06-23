@@ -32,7 +32,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-3 text-sm">
       <span className="flex-none font-mono text-xs text-slate-500">{label}</span>
-      <span className="truncate text-right font-mono text-slate-200">{value}</span>
+      <span className="min-w-0 break-words text-right font-mono text-slate-200">{value}</span>
     </div>
   );
 }
@@ -102,8 +102,9 @@ function ClientCard() {
       cores: nav.hardwareConcurrency ? `${nav.hardwareConcurrency}` : '—',
       memory: nav.deviceMemory ? `${nav.deviceMemory} GB` : '—',
       connection: nav.connection?.effectiveType
-        ? `${nav.connection.effectiveType}${nav.connection.downlink ? ` · ${nav.connection.downlink} Mb/s` : ''}`
+        ? `${nav.connection.effectiveType}${nav.connection.downlink ? ` · ~${nav.connection.downlink} Mb/s` : ''}`
         : '—',
+      hasDownlink: Boolean(nav.connection?.downlink),
     };
   }, []);
 
@@ -114,9 +115,15 @@ function ClientCard() {
         <Row label="idioma" value={info.language} />
         <Row label="timezone" value={info.timezone} />
         <Row label="tela" value={info.screen} />
-        <Row label="cpu" value={`${info.cores} cores`} />
+        <Row label="cpu" value={`${info.cores} cores lógicos`} />
         <Row label="conexão" value={info.connection} />
       </div>
+      {info.hasDownlink && (
+        <p className="pt-1 font-mono text-[11px] leading-relaxed text-slate-500">
+          A banda é uma estimativa limitada pelo navegador (≈10 Mb/s no máximo) — não reflete a
+          velocidade real do link.
+        </p>
+      )}
     </Card>
   );
 }
