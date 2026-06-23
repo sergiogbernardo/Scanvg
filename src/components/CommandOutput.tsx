@@ -54,18 +54,25 @@ export default function CommandOutput({ config }: Props) {
       </div>
 
       {result.command ? (
-        <div className="group relative overflow-x-auto rounded-lg border border-emerald-500/20 bg-black/80 p-4">
-          <code className="block whitespace-pre-wrap break-all font-mono text-sm text-emerald-200">
-            <span className="select-none text-slate-600">$ </span>
-            {result.command}
-          </code>
-          <button
-            type="button"
-            onClick={copy}
-            className="absolute right-2 top-2 rounded-md border border-emerald-500/30 bg-black/70 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-400/10"
-          >
-            {copied ? 'copiado ✓' : 'copiar'}
-          </button>
+        <div className="overflow-hidden rounded-lg border border-emerald-500/20 bg-black/80">
+          <div className="flex items-center justify-between gap-3 border-b border-emerald-500/10 bg-black/40 px-3 py-1.5">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+              {TOOL_LABELS[activeTool]}
+            </span>
+            <button
+              type="button"
+              onClick={copy}
+              className="flex-none rounded-md border border-emerald-500/30 bg-black/70 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-400/10"
+            >
+              {copied ? 'copiado ✓' : 'copiar'}
+            </button>
+          </div>
+          <div className="overflow-x-auto p-4">
+            <code className="block whitespace-pre-wrap break-all font-mono text-sm text-emerald-200">
+              <span className="select-none text-slate-600">$ </span>
+              {result.command}
+            </code>
+          </div>
         </div>
       ) : (
         <p className="rounded-lg border border-amber-400/20 bg-amber-400/5 p-4 font-mono text-xs text-amber-200/80">
