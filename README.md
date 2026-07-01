@@ -4,9 +4,9 @@ Client-side scan command builder and network recon helper. Runs entirely in the
 browser and is hosted on GitHub Pages — **no packets are ever sent from this
 app**. Scanvg only *generates* commands; you run them in your own terminal.
 
-It is part of the [project hub](https://sergiogbernardo.github.io/), alongside
-[Bytevg](https://sergiogbernardo.github.io/Bytevg/) and
-[Translatorvg](https://sergiogbernardo.github.io/Translatorvg/).
+It is part of the [project hub](https://sabion.io/), alongside
+[Bytevg](https://sabion.io/Bytevg/) and
+[Translatorvg](https://sabion.io/Translatorvg/).
 
 ## Why a builder instead of a real scanner
 

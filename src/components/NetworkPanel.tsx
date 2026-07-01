@@ -140,7 +140,7 @@ function LocalIpCard() {
     try {
       pc = new RTCPeerConnection({ iceServers: [] });
     } catch {
-      setDone(true);
+      window.setTimeout(() => active && setDone(true), 0);
       return;
     }
 
